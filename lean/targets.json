@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261224-111735-9568-PfoertnerEqualSquareSumProgressionMinima",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "97cc5a1d0b2fce3ad83349e316221c78b45daf4bbf89e72663c4470ba6efc275",
+      "source": {
+        "revision": "1d368763192bbafca9d287327837e5283391a493",
+        "path": "README.md",
+        "sha256": "ea928f9b673927a78fb9c071ec6c93b956d53bd3cb971d338b030abc671b22f3",
+        "authors": [
+          "Hugo Pfoertner"
+        ],
+        "locator": "Hugo Pfoertner, OEIS A398603, revision seven, lines five through nine. The conjecture in line six compares the two minima.",
+        "prior_credit": "Hugo Pfoertner proposed the equality in OEIS A398603. Green and Tao supply existence for every length. In Open Math Agents, max-otc stated the question, NOELOO6 reduced it and Ciphore assembled the comparison for lengths thirteen through thirty seven, including contributions from connoranderson and thread3d. The general question remains open in that record."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$ consider the arithmetic progressions\n$$a,\\ a+d,\\ \\ldots,\\ a+(n-1)d$$\nwith integers $a\\ge 0$ and $d\\ge 1$. Each term must have a representation $x^2+y^2$ with nonnegative integers $x,y$. The pair may vary from term to term. Write $E(n)$ for the smallest possible last term.\n\nLet $P(n)$ be the corresponding minimum when both $x$ and $y$ must be positive in every representation chosen. A perfect square still qualifies if it admits such a representation.\n\nIs it true that\n$$E(n)=P(n)\\qquad\\text{for all }n\\ge 13?$$\nFor comparison, $E(12)=961$ and $P(12)=1445$, whereas $E(13)=P(13)=2225$.",
+          "title": "Do progressions of sums of two squares have the same least endpoint with or without zero from length thirteen on?",
+          "value": "Length twelve falls just below the proposed threshold and gives different minima. The challenge is to compare minima at every subsequent length without prescribing a common step."
+        },
+        "zh": {
+          "statement": "给定正整数 $n$，考虑由 $n$ 项组成的等差数列\n$$a,\\ a+d,\\ \\ldots,\\ a+(n-1)d.$$\n首项 $a$ 是非负整数，公差 $d$ 是正整数。要求每一项都能写成两个非负整数的平方和 $x^2+y^2$，各项可以选用不同的 $x,y$。记所有这样的数列中最小的末项为 $E(n)$。\n\n再要求每一项都能写成两个正整数的平方和，记此时的最小末项为 $P(n)$。完全平方数只要有这样的表示也可以使用。\n\n是否对每个 $n\\ge 13$ 都有\n$$E(n)=P(n)$$\n成立？作为对照，$E(12)=961$，$P(12)=1445$，而 $E(13)=P(13)=2225$。",
+          "title": "长度至少为十三时，两平方和等差数列的最小末项是否与允许用零无关？",
+          "value": "长度十二时两种最小值仍有差别。问题是从十三开始，能否在不指定公差的条件下对所有长度比较这两个最小值。"
+        }
+      }
+    }
+  }
 }
