@@ -71,4 +71,10 @@ theorem sieve31 {lo n a d : Nat} (length : 31 ≤ n)
     (by unfold squareZeroCondition; decide +kernel)
     (by unfold zeroHitCondition; decide +kernel) length valid step
 
+theorem step_div_nineteen {lo n a d : Nat} (length : 38 ≤ n)
+    (valid : pfoertnerProgression lo n a d) : 19 ∣ d := by
+  by_contra missing
+  obtain ⟨k, lower, upper, _⟩ := sieve19 (by omega) valid missing
+  omega
+
 end PfoertnerChecks
