@@ -1,4 +1,4 @@
-# Equal minima through length 42
+# Equal minima through length 43
 
 Hugo Pfoertner asks whether the least endpoint of a progression of sums of two squares is the same when both coordinates must be positive, for every length from 13 onward. [OEIS A398603](https://oeis.org/A398603) · [OEIS A093365](https://oeis.org/A093365)
 
@@ -19,9 +19,9 @@ c++ -O3 -std=c++20 Search.cpp -o search
 ./search 37 621618713
 ```
 
-Each reported minimum has a witness with positive coordinates. At lengths 34 through 42 the minimum exclusions come from exhaustive C++ checks. AlyciaBHZ independently compared the two minima through length 43 by looking for progressions with a term that can only be represented using a zero coordinate. The unrestricted conjecture remains open. [Independent comparison through length 43](https://github.com/lean4human/L4H-20261224-111735-9568-PfoertnerEqualSquareSumProgressionMinima/issues/2#issuecomment-8033842781)
+Each reported minimum has a witness with positive coordinates. At lengths 34 through 43 the minimum exclusions come from exhaustive C++ checks. AlyciaBHZ independently compared the two minima through length 43 by looking for progressions with a term that can only be represented using a zero coordinate. The unrestricted conjecture remains open. [Independent comparison through length 43](https://github.com/lean4human/L4H-20261224-111735-9568-PfoertnerEqualSquareSumProgressionMinima/issues/2#issuecomment-8033842781)
 
-At lengths 38 and above, the same prime argument forces the common difference to be divisible by 19 as well as 924. The longer search uses this restriction and the analogous residue exclusions for larger primes, then checks the actual square sums using an exact integer bit table. `LongWitnesses.lean` checks the attaining progressions with positive coordinates at lengths 38 through 42 against the admitted target's definitions.
+At lengths 38 and above, the same prime argument forces the common difference to be divisible by 19 as well as 924. The longer search uses this restriction and the analogous residue exclusions for larger primes, then checks the actual square sums using an exact integer bit table. `LongWitnesses.lean` checks the attaining progressions with positive coordinates at lengths 38 through 43 against the admitted target's definitions.
 
 ```sh
 c++ -O3 -std=c++20 -pthread SearchLonger.cpp -o search-longer
@@ -30,12 +30,13 @@ c++ -O3 -std=c++20 -pthread SearchLonger.cpp -o search-longer
 ./search-longer 40 55515583973
 ```
 
-`SearchPrefixBound.cpp` stores only the square-sum table entries in residue classes allowed for a minimal progression. An optional previous minimum further narrows the search. If $L$ is the least endpoint at length $n-1$, every progression of length $n$ with endpoint at most $U$ satisfies $a+(n-2)d\ge L$ and $d\le U-L$, where $a$ is its start and $d$ its difference. `PrefixMinimum.lean` verifies this reduction. Run the length-41 search first to obtain the lower bound for length 42.
+`SearchPrefixBound.cpp` stores only the square-sum table entries in residue classes allowed for a minimal progression. An optional previous minimum further narrows the search. If $L$ is the least endpoint at length $n-1$, every progression of length $n$ with endpoint at most $U$ satisfies $a+(n-2)d\ge L$ and $d\le U-L$, where $a$ is its start and $d$ its difference. `PrefixMinimum.lean` verifies this reduction. Run the length-41 search first to obtain the lower bound for length 42, then use that minimum as the lower bound for the prefix at length 43.
 
 ```sh
 c++ -O3 -std=c++20 -pthread SearchPrefixBound.cpp -o search-prefix
 ./search-prefix 41 107102625629
 ./search-prefix 42 108179124437 107102625629
+./search-prefix 43 266008058993 108179124437
 ```
 
-Both minima use start 64,042,673,309 and difference 1,076,498,808. The search divides the gap range among four workers, so the number of candidates considered before the current best bound can vary.
+The length-41 and length-42 minima both use start 64,042,673,309 and difference 1,076,498,808. The length-43 minimum uses start 31,921,656,905 and difference 5,573,485,764. The search divides the gap range among four workers, so the number of candidates considered before the current best bound can vary.

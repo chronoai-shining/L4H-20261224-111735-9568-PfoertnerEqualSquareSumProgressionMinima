@@ -8,3 +8,4 @@ length=39 minimum=24370924033 start=13374653209 gap=289375548 checkedCandidates=
 length=40 minimum=55515583973 start=30447933365 gap=642760272 checkedCandidates=972656050
 length=41 minimum=107102625629 start=64042673309 gap=1076498808 checkedCandidates=2103861196 allPositive=1
 length=42 minimum=108179124437 start=64042673309 gap=1076498808 checkedCandidates=4081830 allPositive=1
+length=43 minimum=266008058993 start=31921656905 gap=5573485764 checkedCandidates=2534728544 allPositive=1
