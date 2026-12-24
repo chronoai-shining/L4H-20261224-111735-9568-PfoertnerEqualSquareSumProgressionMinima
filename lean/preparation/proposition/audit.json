@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero has the representation zero plus zero in the unrestricted class alone; a positive-coordinate sum has smallest member two.",
+      "clause": "numbers",
+      "conclusion": "The predicate represents exactly membership in the stated sum-of-two-squares sequence at each progression index.",
+      "definitions": "The lower-coordinate parameter is zero for A001481 and one for A000404, and each term equals the sum of their squares.",
+      "dependencies": "Uses only natural squares and addition and the two linked OEIS membership definitions.",
+      "hypotheses": "The coordinates and term are natural numbers, with the coordinate lower bound imposed on both independently.",
+      "nonvacuity": "The number twenty-five is a square and also admits positive coordinates three and four, so it belongs to both classes.",
+      "quantifiers": "For every candidate term the definition quantifies two natural coordinates independently.",
+      "scope_and_credit": "Pfoertner refers to A001481 and A000404 in the fixed source; their original definitions distinguish zero and positive coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single term is allowed with any positive step, and the zero-step convention of the companion list is irrelevant to its endpoint.",
+      "clause": "step",
+      "conclusion": "The step is used consistently at every index, not prescribed by the particular example or companion sequence.",
+      "definitions": "Strict positivity of the difference gives an increasing arithmetic progression.",
+      "dependencies": "Natural arithmetic expresses the successive terms by multiplication of the index with the common step.",
+      "hypotheses": "Every allowed progression has an arbitrary nonnegative start and a strictly positive step.",
+      "nonvacuity": "The example starts at thirty-seven and uses positive step eighty-four, satisfying this predicate.",
+      "quantifiers": "The natural common difference is existentially chosen for every progression of a specified length.",
+      "scope_and_credit": "The arithmetic-progression language of line five and explicit positive step of the line-seven example supply this interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one, only index zero is checked; at length twelve, indices zero through eleven are checked.",
+      "clause": "length",
+      "conclusion": "The universal indexed predicate requires exactly every one of the specified number of terms to belong to the chosen representation class.",
+      "definitions": "The terms have the common start and successive integer multiples of one positive step.",
+      "dependencies": "The predicate uses the natural index restriction and the square-sum membership definition.",
+      "hypotheses": "The length is at least one in the table and at least thirteen in the comparison conjecture.",
+      "nonvacuity": "At length twelve the stated twelve-index progression passed independent membership checks.",
+      "quantifiers": "Every natural index below the prescribed length is tested; each has its own square representation.",
+      "scope_and_credit": "The phrase progression of n numbers in source line five binds the exact length without requiring a common representation pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the endpoint equals the start, independent of the positive step.",
+      "clause": "end",
+      "conclusion": "The designated endpoint is the last, largest term of the increasing progression.",
+      "definitions": "The endpoint is the last term of the length-n forward progression, namely the start plus one fewer than n copies of the step.",
+      "dependencies": "Uses natural addition, multiplication and subtraction at a positive length, where subtraction by one is exact.",
+      "hypotheses": "The start is a natural number, so the endpoint is at least the total span and all terms are nonnegative.",
+      "nonvacuity": "At length twelve a start of thirty-seven and eleven increments of eighty-four gives nine hundred sixty-one.",
+      "quantifiers": "For any fixed candidate length, the endpoint predicate quantifies a start and a positive step.",
+      "scope_and_credit": "The endpoint in source line five is clarified by the concrete length-twelve example in line seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any lower endpoint is excluded even with a different step, while an equal endpoint attained in a second way is allowed.",
+      "clause": "least",
+      "conclusion": "The conjunction establishes actual optimality; it cannot be satisfied by a merely feasible or unattained endpoint.",
+      "definitions": "The minimum predicate combines an attained endpoint and an ordering against all feasible endpoints.",
+      "dependencies": "A nonempty set of natural endpoints has a least element; the direct finite search checked all competitors below the printed bounds.",
+      "hypotheses": "The competing progression may choose a different start and different positive step, with all membership conditions retained.",
+      "nonvacuity": "The exact independent search found the first twelve-term unrestricted endpoint at nine hundred sixty-one.",
+      "quantifiers": "For every other eligible endpoint the chosen endpoint is required to be smaller or equal in the same length and class.",
+      "scope_and_credit": "The source name explicitly says least number, and the aligned external definition uses the natural infimum over the same nonempty endpoint set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-one unrestricted result is zero, and the length-two unrestricted result is one from start zero.",
+      "clause": "zero",
+      "conclusion": "The minimum used for the original table and the first side of the comparison is precisely the unrestricted one.",
+      "definitions": "Lower coordinate parameter zero allows both zero and positive coordinates and captures A001481 exactly.",
+      "dependencies": "The fixed A001481 definition and the natural lower-coordinate parameter preserve the required domain.",
+      "hypotheses": "No extra restriction requiring two positive coordinates is added to the unrestricted progression.",
+      "nonvacuity": "The length-twelve example with endpoint nine hundred sixty-one uses a permitted square-sum representation.",
+      "quantifiers": "The unrestricted minimum is quantified over representations with both natural coordinates at least zero.",
+      "scope_and_credit": "Line seven explicitly mentions A001481, whose line six defines the nonnegative-coordinate class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length twelve is specifically outside the domain, and has unrestricted endpoint 961 and positive endpoint 1445.",
+      "clause": "offset",
+      "conclusion": "The proposition demands equality at each length in the entire stated infinite range.",
+      "definitions": "The threshold is part of the antecedent of the comparison proposition, and is the exact inequality in source line six.",
+      "dependencies": "Natural inequality controls the scope of the universal quantifier, and both separate minimum predicates use the same length.",
+      "hypotheses": "The condition does not assert equality at any length below thirteen.",
+      "nonvacuity": "At the first required length thirteen, both classes independently give endpoint 2225.",
+      "quantifiers": "The conjecture universally quantifies every natural length at least thirteen without a finite cutoff.",
+      "scope_and_credit": "Pfoertner’s revision four introduced precisely this threshold, retained in the fixed revision seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The number twenty-five belongs to both classes via three squared plus four squared, whereas zero is excluded from the positive class.",
+      "clause": "positive",
+      "conclusion": "The positive endpoint minimizes over the restricted class without forcing its start or step to agree with those of a selected unrestricted witness.",
+      "definitions": "Lower parameter one expresses strict positivity on naturals and hence excludes representations using zero alone.",
+      "dependencies": "Uses the positive-coordinate membership definition of A000404 and the attained-minimum predicate.",
+      "hypotheses": "A perfect square is not excluded if it has a different representation with both coordinates positive.",
+      "nonvacuity": "The Green and Tao theorem applied to primes one modulo four gives progressions of any fixed length; each such prime has a two-square representation with both coordinates nonzero.",
+      "quantifiers": "The positive-coordinate minimum compares all progressions of each length with both coordinates at least one for every term.",
+      "scope_and_credit": "Source line nine identifies A093365 and A093366 as similar sequences for A000404, confirming the restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length twelve the two values differ, and at length thirteen they both equal 2225, demonstrating the intended threshold.",
+      "clause": "equal",
+      "conclusion": "The conclusion is exactly equality of the two least endpoints, including the entire infinite range rather than a bounded prefix.",
+      "definitions": "The same natural value is an attained minimum in each of the two classes, so it expresses equality of their least endpoints.",
+      "dependencies": "The direct finite replay confirms the comparison through thirty-three; the pinned Open Math Agents result addresses through thirty-seven, leaving the remaining condition.",
+      "hypotheses": "Each minimum ranges over all starts and positive steps within its own class; equal steps are not required.",
+      "nonvacuity": "The existence of progressions with positive coordinates for every length, via Green and Tao and the two-square theorem, ensures both endpoint sets are nonempty.",
+      "quantifiers": "At every natural length at least thirteen there exists one endpoint that satisfies both true minimum predicates.",
+      "scope_and_credit": "Pfoertner posed this exact equality in line six; the cited related reduction and corrected finite bounds are separately credited.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c52798d639f9a7bf0b3ff823763c1a39779b5e8c4836bec24d5228594a57d711",
+  "repository": "lean4human/L4H-20261224-111735-9568-PfoertnerEqualSquareSumProgressionMinima",
+  "reviewer_operation": "site-review-fVMuv6cFre2IEYENwxVTQksaeaUj9_86RAT5t6770rE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine exact anchors account for the complete conjecture: nonnegative-coordinate and positive-coordinate membership, the same progression length, a freely chosen nonnegative start and positive step for each class, the last term and attained minimum, the lower threshold of thirteen, and equality of the two true minima at every such length. The comparison is nonvacuous by the Green and Tao result and the two-square theorem. Both language versions and the canonical typechecked statement preserve the entire original scope.",
+  "source_digest": "ea928f9b673927a78fb9c071ec6c93b956d53bd3cb971d338b030abc671b22f3",
+  "target_id": "proposition"
+}
