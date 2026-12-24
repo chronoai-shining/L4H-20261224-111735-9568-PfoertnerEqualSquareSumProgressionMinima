@@ -19,7 +19,7 @@ c++ -O3 -std=c++20 Search.cpp -o search
 ./search 37 621618713
 ```
 
-Each reported minimum has a witness with positive coordinates. At lengths 34 through 42 the minimum exclusions come from exhaustive C++ checks. The cases from length 43 onward and the unrestricted conjecture remain open.
+Each reported minimum has a witness with positive coordinates. At lengths 34 through 42 the minimum exclusions come from exhaustive C++ checks. AlyciaBHZ independently compared the two minima through length 43 by looking for progressions with a term that can only be represented using a zero coordinate. The unrestricted conjecture remains open. [Independent comparison through length 43](https://github.com/lean4human/L4H-20261224-111735-9568-PfoertnerEqualSquareSumProgressionMinima/issues/2#issuecomment-8033842781)
 
 At lengths 38 and above, the same prime argument forces the common difference to be divisible by 19 as well as 924. The longer search uses this restriction and the analogous residue exclusions for larger primes, then checks the actual square sums using an exact integer bit table. `LongWitnesses.lean` checks the attaining progressions with positive coordinates at lengths 38 through 42 against the admitted target's definitions.
 
