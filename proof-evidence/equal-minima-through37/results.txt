@@ -6,3 +6,5 @@ length=37 minimum=621618713 start=156454937 gap=12921216 allPositive=1 checkedCa
 length=38 minimum=14905571017 start=1716011557 gap=356474580 checkedCandidates=173662750
 length=39 minimum=24370924033 start=13374653209 gap=289375548 checkedCandidates=295219044
 length=40 minimum=55515583973 start=30447933365 gap=642760272 checkedCandidates=972656050
+length=41 minimum=107102625629 start=64042673309 gap=1076498808 checkedCandidates=2103861196 allPositive=1
+length=42 minimum=108179124437 start=64042673309 gap=1076498808 checkedCandidates=4081830 allPositive=1

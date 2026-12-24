@@ -1,4 +1,4 @@
-# Equal minima through length 40
+# Equal minima through length 42
 
 Hugo Pfoertner asks whether the least endpoint of a progression of sums of two squares is the same when both coordinates must be positive, for every length from 13 onward. [OEIS A398603](https://oeis.org/A398603) · [OEIS A093365](https://oeis.org/A093365)
 
@@ -19,9 +19,9 @@ c++ -O3 -std=c++20 Search.cpp -o search
 ./search 37 621618713
 ```
 
-Each reported minimum has a witness with positive coordinates. Lengths 34 through 40 are exhaustive C++ checks. Their bit-table and candidate enumeration do not yet have a Lean certificate. Equality for all lengths at least 41 remains open.
+Each reported minimum has a witness with positive coordinates. At lengths 34 through 42 the minimum exclusions come from exhaustive C++ checks. The cases from length 43 onward and the unrestricted conjecture remain open.
 
-At lengths 38 and above, the same prime argument forces the common difference to be divisible by 19 as well as 924. The longer search uses this restriction and the analogous residue exclusions for larger primes, then checks the actual square sums using an exact integer bit table. `LongWitnesses.lean` checks that the attaining progressions at lengths 38, 39 and 40 have positive square coordinates.
+At lengths 38 and above, the same prime argument forces the common difference to be divisible by 19 as well as 924. The longer search uses this restriction and the analogous residue exclusions for larger primes, then checks the actual square sums using an exact integer bit table. `LongWitnesses.lean` checks the attaining progressions with positive coordinates at lengths 38 through 42 against the admitted target's definitions.
 
 ```sh
 c++ -O3 -std=c++20 -pthread SearchLonger.cpp -o search-longer
@@ -29,3 +29,13 @@ c++ -O3 -std=c++20 -pthread SearchLonger.cpp -o search-longer
 ./search-longer 39 24370924033
 ./search-longer 40 55515583973
 ```
+
+`SearchPrefixBound.cpp` stores only the square-sum table entries in residue classes allowed for a minimal progression. An optional previous minimum further narrows the search. If $L$ is the least endpoint at length $n-1$, every progression of length $n$ with endpoint at most $U$ satisfies $a+(n-2)d\ge L$ and $d\le U-L$, where $a$ is its start and $d$ its difference. `PrefixMinimum.lean` verifies this reduction. Run the length-41 search first to obtain the lower bound for length 42.
+
+```sh
+c++ -O3 -std=c++20 -pthread SearchPrefixBound.cpp -o search-prefix
+./search-prefix 41 107102625629
+./search-prefix 42 108179124437 107102625629
+```
+
+Both minima use start 64,042,673,309 and difference 1,076,498,808. The search divides the gap range among four workers, so the number of candidates considered before the current best bound can vary.
