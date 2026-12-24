@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "sums of two squares",
+      "id": "numbers",
+      "lean_fragment": "∃ x y : ℕ, lo ≤ x ∧ lo ≤ y ∧ t = x ^ 2 + y ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arithmetic progression",
+      "id": "step",
+      "lean_fragment": "0 < d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arithmetic progression of n numbers",
+      "id": "length",
+      "lean_fragment": "∀ i : ℕ, i < n → pfoertnerSquareSum lo (a + i * d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "end of an arithmetic progression",
+      "id": "end",
+      "lean_fragment": "m = a + (n - 1) * d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least number",
+      "id": "least",
+      "lean_fragment": "pfoertnerEnd lo n m ∧ ∀ t : ℕ, pfoertnerEnd lo n t → m ≤ t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A001481",
+      "id": "zero",
+      "lean_fragment": "pfoertnerMinimum 0 n m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n >= 13",
+      "id": "offset",
+      "lean_fragment": "13 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A000404 instead of A001481",
+      "id": "positive",
+      "lean_fragment": "pfoertnerMinimum 1 n m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = A093365(n)",
+      "id": "equal",
+      "lean_fragment": "∃ m : ℕ, pfoertnerMinimum 0 n m ∧ pfoertnerMinimum 1 n m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1d368763192bbafca9d287327837e5283391a493",
+  "reading": {
+    "en": {
+      "contribution": "Length twelve falls just below the proposed threshold and gives different minima. The challenge is to compare minima at every subsequent length without prescribing a common step.",
+      "credit": "Hugo Pfoertner proposed the equality in OEIS A398603. Green and Tao supply existence for every length. In Open Math Agents, max-otc stated the question, NOELOO6 reduced it and Ciphore assembled the comparison for lengths thirteen through thirty seven, including contributions from connoranderson and thread3d. The general question remains open in that record.",
+      "motivation": "The square of eleven is allowed with a zero coordinate and excluded with two positive coordinates. Can this distinction keep improving the best possible endpoint beyond length twelve?",
+      "statement": "For a positive integer $n$ consider the arithmetic progressions\n$$a,\\ a+d,\\ \\ldots,\\ a+(n-1)d$$\nwith integers $a\\ge 0$ and $d\\ge 1$. Each term must have a representation $x^2+y^2$ with nonnegative integers $x,y$. The pair may vary from term to term. Write $E(n)$ for the smallest possible last term.\n\nLet $P(n)$ be the corresponding minimum when both $x$ and $y$ must be positive in every representation chosen. A perfect square still qualifies if it admits such a representation.\n\nIs it true that\n$$E(n)=P(n)\\qquad\\text{for all }n\\ge 13?$$\nFor comparison, $E(12)=961$ and $P(12)=1445$, whereas $E(13)=P(13)=2225$.",
+      "title": "Do progressions of sums of two squares have the same least endpoint with or without zero from length thirteen on?"
+    },
+    "zh": {
+      "contribution": "长度十二时两种最小值仍有差别。问题是从十三开始，能否在不指定公差的条件下对所有长度比较这两个最小值。",
+      "credit": "Hugo Pfoertner 在 OEIS A398603 中提出这一猜想。Green 和 Tao 的结果保证每种长度都有合适的数列。在 Open Math Agents 中，max-otc 写下命题，NOELOO6 给出归约，Ciphore 汇集了包括 connoranderson 和 thread3d 在内的贡献，完成了长度十三至三十七的比较。该记录中的一般问题仍然开放。",
+      "motivation": "十一的平方可以用一个零来表示，却不能写成两个正整数的平方和。长度超过十二以后，多出这类可用的数还能让末项更小吗？",
+      "statement": "给定正整数 $n$，考虑由 $n$ 项组成的等差数列\n$$a,\\ a+d,\\ \\ldots,\\ a+(n-1)d.$$\n首项 $a$ 是非负整数，公差 $d$ 是正整数。要求每一项都能写成两个非负整数的平方和 $x^2+y^2$，各项可以选用不同的 $x,y$。记所有这样的数列中最小的末项为 $E(n)$。\n\n再要求每一项都能写成两个正整数的平方和，记此时的最小末项为 $P(n)$。完全平方数只要有这样的表示也可以使用。\n\n是否对每个 $n\\ge 13$ 都有\n$$E(n)=P(n)$$\n成立？作为对照，$E(12)=961$，$P(12)=1445$，而 $E(13)=P(13)=2225$。",
+      "title": "长度至少为十三时，两平方和等差数列的最小末项是否与允许用零无关？"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-111735-9568-PfoertnerEqualSquareSumProgressionMinima",
+  "review_scope": {
+    "boundary_cases": "Thirteen is included and there is no upper cutoff. The two progressions may be different. A term with some zero representation is allowed in the stricter class if another representation has two positive coordinates.",
+    "correspondence": {
+      "conclusion": "A single endpoint is attained and minimal in both classes.",
+      "correspondence": "The step is strictly positive. Starting at a and running forward gives exactly the terms obtained by starting at the endpoint and subtracting successive multiples of the step in reverse order. Requiring a nonnegative first term is equivalent to the endpoint being at least the total span. The witness must occur and be at most every other endpoint. Green and Tao, page fifty, obtain progressions of arbitrary length among primes congruent to one modulo four. Such primes are sums of two squares and are not perfect squares, so both coordinates can be positive. Thus both sets have members and taking the natural infimum gives the same minimum. Thirteen is included and there is no upper cutoff. The two progressions may be different. A term with some zero representation is allowed in the stricter class if another representation has two positive coordinates.",
+      "definitions": "Both minima range over all eligible starts and positive steps. Only the endpoints are compared. For example, $25=3^2+4^2$ is allowed in both classes.",
+      "hypotheses": "An arbitrary integer length at least thirteen.",
+      "reviewer": "site-review-fVMuv6cFre2IEYENwxVTQksaeaUj9_86RAT5t6770rE",
+      "scope": "Thirteen is included and there is no upper cutoff. The two progressions may be different. A term with some zero representation is allowed in the stricter class if another representation has two positive coordinates.",
+      "source_statement": "For a positive integer $n$ consider the arithmetic progressions\n$$a,\\ a+d,\\ \\ldots,\\ a+(n-1)d$$\nwith integers $a\\ge 0$ and $d\\ge 1$. Each term must have a representation $x^2+y^2$ with nonnegative integers $x,y$. The pair may vary from term to term. Write $E(n)$ for the smallest possible last term.\n\nLet $P(n)$ be the corresponding minimum when both $x$ and $y$ must be positive in every representation chosen. A perfect square still qualifies if it admits such a representation.\n\nIs it true that\n$$E(n)=P(n)\\qquad\\text{for all }n\\ge 13?$$\nFor comparison, $E(12)=961$ and $P(12)=1445$, whereas $E(13)=P(13)=2225$."
+    },
+    "dependencies": "Arithmetic and squares of natural numbers, finite progressions, comparison of endpoints and indexed lists. No unproved comparison is assumed.",
+    "domains": "Both minima range over all eligible starts and positive steps. Only the endpoints are compared. For example, $25=3^2+4^2$ is allowed in both classes.",
+    "nonvacuity": "At length thirteen the progression beginning at 1217 with step 84 ends at 2225 and has positive representations throughout.",
+    "preparer": "site-publication-1d368763192bbafca9d287327837e5283391a493",
+    "reviewer": "site-review-fVMuv6cFre2IEYENwxVTQksaeaUj9_86RAT5t6770rE",
+    "source_sha256": "ea928f9b673927a78fb9c071ec6c93b956d53bd3cb971d338b030abc671b22f3",
+    "target_digest": "97cc5a1d0b2fce3ad83349e316221c78b45daf4bbf89e72663c4470ba6efc275"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hugo Pfoertner"
+    ],
+    "locator": "Hugo Pfoertner, OEIS A398603, revision seven, lines five through nine. The conjecture in line six compares the two minima.",
+    "path": "README.md",
+    "prior_credit": "Hugo Pfoertner proposed the equality in OEIS A398603. Green and Tao supply existence for every length. In Open Math Agents, max-otc stated the question, NOELOO6 reduced it and Ciphore assembled the comparison for lengths thirteen through thirty seven, including contributions from connoranderson and thread3d. The general question remains open in that record.",
+    "revision": "1d368763192bbafca9d287327837e5283391a493",
+    "sha256": "ea928f9b673927a78fb9c071ec6c93b956d53bd3cb971d338b030abc671b22f3"
+  },
+  "source_digest": "ea928f9b673927a78fb9c071ec6c93b956d53bd3cb971d338b030abc671b22f3",
+  "sources": {
+    "README.md": {
+      "sha256": "ea928f9b673927a78fb9c071ec6c93b956d53bd3cb971d338b030abc671b22f3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Basic\n\ndef pfoertnerSquareSum (lo t : ℕ) : Prop :=\n  ∃ x y : ℕ, lo ≤ x ∧ lo ≤ y ∧ t = x ^ 2 + y ^ 2\n\ndef pfoertnerProgression (lo n a d : ℕ) : Prop :=\n  0 < d ∧ ∀ i : ℕ, i < n → pfoertnerSquareSum lo (a + i * d)\n\ndef pfoertnerEnd (lo n m : ℕ) : Prop :=\n  ∃ a d : ℕ, pfoertnerProgression lo n a d ∧ m = a + (n - 1) * d\n\ndef pfoertnerMinimum (lo n m : ℕ) : Prop :=\n  pfoertnerEnd lo n m ∧ ∀ t : ℕ, pfoertnerEnd lo n t → m ≤ t\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 13 ≤ n → ∃ m : ℕ, pfoertnerMinimum 0 n m ∧ pfoertnerMinimum 1 n m\n",
+    "state": "preparing",
+    "target_digest": "97cc5a1d0b2fce3ad83349e316221c78b45daf4bbf89e72663c4470ba6efc275"
+  },
+  "target_id": "proposition"
+}
