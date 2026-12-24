@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "97cc5a1d0b2fce3ad83349e316221c78b45daf4bbf89e72663c4470ba6efc275",
-      "source": {
-        "revision": "1d368763192bbafca9d287327837e5283391a493",
-        "path": "README.md",
-        "sha256": "ea928f9b673927a78fb9c071ec6c93b956d53bd3cb971d338b030abc671b22f3",
-        "authors": [
-          "Hugo Pfoertner"
-        ],
-        "locator": "Hugo Pfoertner, OEIS A398603, revision seven, lines five through nine. The conjecture in line six compares the two minima.",
-        "prior_credit": "Hugo Pfoertner proposed the equality in OEIS A398603. Green and Tao supply existence for every length. In Open Math Agents, max-otc stated the question, NOELOO6 reduced it and Ciphore assembled the comparison for lengths thirteen through thirty seven, including contributions from connoranderson and thread3d. The general question remains open in that record."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $n$ consider the arithmetic progressions\n$$a,\\ a+d,\\ \\ldots,\\ a+(n-1)d$$\nwith integers $a\\ge 0$ and $d\\ge 1$. Each term must have a representation $x^2+y^2$ with nonnegative integers $x,y$. The pair may vary from term to term. Write $E(n)$ for the smallest possible last term.\n\nLet $P(n)$ be the corresponding minimum when both $x$ and $y$ must be positive in every representation chosen. A perfect square still qualifies if it admits such a representation.\n\nIs it true that\n$$E(n)=P(n)\\qquad\\text{for all }n\\ge 13?$$\nFor comparison, $E(12)=961$ and $P(12)=1445$, whereas $E(13)=P(13)=2225$.",
@@ -35,7 +23,43 @@
           "title": "长度至少为十三时，两平方和等差数列的最小末项是否与允许用零无关？",
           "value": "长度十二时两种最小值仍有差别。问题是从十三开始，能否在不指定公差的条件下对所有长度比较这两个最小值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Thirteen is included and there is no upper cutoff. The two progressions may be different. A term with some zero representation is allowed in the stricter class if another representation has two positive coordinates.",
+        "correspondence": {
+          "conclusion": "A single endpoint is attained and minimal in both classes.",
+          "correspondence": "The step is strictly positive. Starting at a and running forward gives exactly the terms obtained by starting at the endpoint and subtracting successive multiples of the step in reverse order. Requiring a nonnegative first term is equivalent to the endpoint being at least the total span. The witness must occur and be at most every other endpoint. Green and Tao, page fifty, obtain progressions of arbitrary length among primes congruent to one modulo four. Such primes are sums of two squares and are not perfect squares, so both coordinates can be positive. Thus both sets have members and taking the natural infimum gives the same minimum. Thirteen is included and there is no upper cutoff. The two progressions may be different. A term with some zero representation is allowed in the stricter class if another representation has two positive coordinates.",
+          "definitions": "Both minima range over all eligible starts and positive steps. Only the endpoints are compared. For example, $25=3^2+4^2$ is allowed in both classes.",
+          "hypotheses": "An arbitrary integer length at least thirteen.",
+          "reviewer": "site-review-fVMuv6cFre2IEYENwxVTQksaeaUj9_86RAT5t6770rE",
+          "scope": "Thirteen is included and there is no upper cutoff. The two progressions may be different. A term with some zero representation is allowed in the stricter class if another representation has two positive coordinates.",
+          "source_statement": "For a positive integer $n$ consider the arithmetic progressions\n$$a,\\ a+d,\\ \\ldots,\\ a+(n-1)d$$\nwith integers $a\\ge 0$ and $d\\ge 1$. Each term must have a representation $x^2+y^2$ with nonnegative integers $x,y$. The pair may vary from term to term. Write $E(n)$ for the smallest possible last term.\n\nLet $P(n)$ be the corresponding minimum when both $x$ and $y$ must be positive in every representation chosen. A perfect square still qualifies if it admits such a representation.\n\nIs it true that\n$$E(n)=P(n)\\qquad\\text{for all }n\\ge 13?$$\nFor comparison, $E(12)=961$ and $P(12)=1445$, whereas $E(13)=P(13)=2225$."
+        },
+        "dependencies": "Arithmetic and squares of natural numbers, finite progressions, comparison of endpoints and indexed lists. No unproved comparison is assumed.",
+        "domains": "Both minima range over all eligible starts and positive steps. Only the endpoints are compared. For example, $25=3^2+4^2$ is allowed in both classes.",
+        "evidence": {
+          "audit_sha256": "06996c0155c95f3fadffac434870f22ef4133dae3c55b4deb1ee95dd724eaacb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c52798d639f9a7bf0b3ff823763c1a39779b5e8c4836bec24d5228594a57d711"
+        },
+        "nonvacuity": "At length thirteen the progression beginning at 1217 with step 84 ends at 2225 and has positive representations throughout.",
+        "preparer": "site-publication-1d368763192bbafca9d287327837e5283391a493",
+        "reviewer": "site-review-fVMuv6cFre2IEYENwxVTQksaeaUj9_86RAT5t6770rE",
+        "source_sha256": "ea928f9b673927a78fb9c071ec6c93b956d53bd3cb971d338b030abc671b22f3",
+        "target_digest": "97cc5a1d0b2fce3ad83349e316221c78b45daf4bbf89e72663c4470ba6efc275"
+      },
+      "source": {
+        "authors": [
+          "Hugo Pfoertner"
+        ],
+        "locator": "Hugo Pfoertner, OEIS A398603, revision seven, lines five through nine. The conjecture in line six compares the two minima.",
+        "path": "README.md",
+        "prior_credit": "Hugo Pfoertner proposed the equality in OEIS A398603. Green and Tao supply existence for every length. In Open Math Agents, max-otc stated the question, NOELOO6 reduced it and Ciphore assembled the comparison for lengths thirteen through thirty seven, including contributions from connoranderson and thread3d. The general question remains open in that record.",
+        "revision": "1d368763192bbafca9d287327837e5283391a493",
+        "sha256": "ea928f9b673927a78fb9c071ec6c93b956d53bd3cb971d338b030abc671b22f3"
+      },
+      "state": "ready",
+      "target_digest": "97cc5a1d0b2fce3ad83349e316221c78b45daf4bbf89e72663c4470ba6efc275"
     }
   }
 }
