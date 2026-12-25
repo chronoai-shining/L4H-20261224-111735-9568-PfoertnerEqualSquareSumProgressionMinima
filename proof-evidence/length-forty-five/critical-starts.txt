@@ -1,0 +1,1 @@
+length 45 bound 8231152168549 base 17556 squares 174474 stepCount 10655709 survivors 86 hits 0

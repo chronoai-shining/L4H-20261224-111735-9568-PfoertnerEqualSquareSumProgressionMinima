@@ -1,0 +1,54 @@
+{
+  "Obstruction.lean": [
+    8033842781,
+    "6029ad8f9a09d0d84e9ac25db6b1d42cbd168fb207e831394370afc3ccc5fe2c"
+  ],
+  "OddStep.lean": [
+    8033842781,
+    "f7ceed7a8981d05a7f26850920c4ff36b0b2f31903cc2c4f5cc5e41137a3635f"
+  ],
+  "EvenStep.lean": [
+    8033842781,
+    "c58f0c5b882157d8ba6b860b9a0b7030a7c65b58b584ce09ca241a109a272629"
+  ],
+  "BadRoot.lean": [
+    8033842781,
+    "6ec8d167a370508d09001fb5cd31ce9773782faaf5b0ba8cd4080a69128405dc"
+  ],
+  "Primitive.lean": [
+    8033842781,
+    "36033d1149801d827d79c3d997f3da8b0e4194605fff6b46e935c25551f3d56a"
+  ],
+  "Roots.lean": [
+    8040151159,
+    "c1bd3c7ed0e7d59cf846b2218d6b4eec75a011cedf780b12b00e16db4eec28bd"
+  ],
+  "OddRoot.lean": [
+    8040151159,
+    "0a8ab072d890c1189680c98201f0310e7551c1db0a0954a3a728692f459b4a68"
+  ],
+  "Rough.lean": [
+    8040151159,
+    "e6dd5b541a8be556a9744120cd038570bb271062efec4aa15cbec3edd1868cf2"
+  ],
+  "Step.lean": [
+    8033842781,
+    "83b6042d338fefc3132185164eb392101980b6fa87c89edcf8da98e6f3987b2b"
+  ],
+  "Window.lean": [
+    8033842781,
+    "5d07d1e06bb26608d1e04c9ec3ee6674fb81e88f4cfd272a0cf18b8eeb84937f"
+  ],
+  "Critical.lean": [
+    8040151159,
+    "aaf697a081a302500d1d2fa4f9bfb82f8b892896f7f326110413174eedcf7b6c"
+  ],
+  "Position.lean": [
+    8040151159,
+    "a7f684426301e0145320e94c39b8754318fea4fbd479fc223f90fbfcb5fa3408"
+  ],
+  "check_critical_squares.cpp": [
+    8040151159,
+    "2b63e9d310fc5d6eea4054d0c8a92f9270291b0322dac063fb2ea8225f9b56ef"
+  ]
+}

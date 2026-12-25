@@ -1,0 +1,4 @@
+'Pfoertner.lengthFortyFive_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pfoertner.lengthFortyFive_squareLane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pfoertner.stepFortySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pfoertner.compareCriticalFromNonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
